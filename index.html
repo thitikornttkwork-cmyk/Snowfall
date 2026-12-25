@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="th">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07182d"><title>Snowfall — English Arcade</title><link rel="stylesheet" href="style.css?v=5"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07182d"><title>Snowfall — English Arcade</title><link rel="stylesheet" href="style.css?v=5">
+<!-- mobile-input-guard:v1 -->
+<style id="mobile-input-guard">
+@media (any-pointer: coarse) {
+  html, body { overscroll-behavior: none; touch-action: manipulation; }
+  body, body * { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; -webkit-tap-highlight-color: transparent; }
+  button, [role="button"], a { touch-action: manipulation; }
+  #arena, #arena *, #fallZone, #fallZone * { touch-action: none !important; -webkit-user-drag: none; }
+  img { -webkit-user-drag: none; }
+  input, textarea, [contenteditable]:not([contenteditable="false"]), [contenteditable]:not([contenteditable="false"]) * { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable]:not([contenteditable="false"]) { font-size: max(16px, 1em) !important; }
+}
+</style>
+</head>
 <body class="has-bg">
 <div class="landscape" aria-hidden="true"><div class="aurora"></div><div class="moon"></div><div class="mountains far"></div><div class="mountains near"></div><div class="snowbank"></div></div><canvas id="snow" aria-hidden="true"></canvas>
 <header><a class="brand" href="#" id="homeLink"><span class="flake">❄</span><span>snowfall<small>ENGLISH ARCADE</small></span></a><nav><button class="navbtn active" data-view="menu">เล่นเกม</button><button class="navbtn" data-view="study">คลังศัพท์</button><button class="navbtn" data-view="learn">ทบทวน</button><button class="navbtn" data-view="stats">สถิติ</button><button class="iconbtn" id="soundToggle" aria-label="เปิดปิดเสียง" title="เปิดปิดเสียงทั้งหมด">🔊</button><button class="iconbtn" id="audioSettings" aria-label="ตั้งค่าเสียง" title="ตั้งค่าเสียง" aria-expanded="false">⚙</button></nav></header>
@@ -37,4 +50,30 @@
 </section>
 <section id="stats" class="view hidden subpage"><div class="sectionhead"><div><span class="kicker">YOUR JOURNEY</span><h1>สถิติของคุณ</h1><p>บันทึกไว้ในเบราว์เซอร์เครื่องนี้โดยอัตโนมัติ</p></div></div><div class="statgrid" id="statgrid"></div><div class="glass panel"><h2>ประวัติการเล่น</h2><div id="history"></div></div><div class="glass panel"><h2>คำที่ควรทบทวน</h2><div id="mistakes"></div></div></section>
 </main><footer>SNOWFALL <span>•</span> Learn one snowflake at a time. · v5.1 <a href="sources.html">แหล่งข้อมูลและลิขสิทธิ์</a></footer>
-<script src="lexicon-00.js?v=5"></script><script src="lexicon-01.js?v=5"></script><script src="lexicon-02.js?v=5"></script><script src="lexicon-03.js?v=5"></script><script src="lexicon-04.js?v=5"></script><script src="lexicon-05.js?v=5"></script><script src="lexicon-06.js?v=5"></script><script src="lexicon-07.js?v=5"></script><script src="example-fixes.js?v=5"></script><script src="learning-data.js?v=5"></script><script src="words.js?v=5"></script><script src="learning.js?v=5"></script><script src="app.js?v=5"></script></body></html>
+<script src="lexicon-00.js?v=5"></script><script src="lexicon-01.js?v=5"></script><script src="lexicon-02.js?v=5"></script><script src="lexicon-03.js?v=5"></script><script src="lexicon-04.js?v=5"></script><script src="lexicon-05.js?v=5"></script><script src="lexicon-06.js?v=5"></script><script src="lexicon-07.js?v=5"></script><script src="example-fixes.js?v=5"></script><script src="learning-data.js?v=5"></script><script src="words.js?v=5"></script><script src="learning.js?v=5"></script><script src="app.js?v=5"></script>
+<script id="mobile-input-events">
+(() => {
+  const coarse = matchMedia('(any-pointer: coarse)');
+  const editable = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+  const protectedSurface = "#arena, #arena *, #fallZone, #fallZone *, button, [role='button']";
+  const closest = (target, selector) => target instanceof Element ? target.closest(selector) : null;
+  const protectedTouches = new Set();
+  function blockNativeMenu(event) { if (coarse.matches && !closest(event.target, editable)) event.preventDefault(); }
+  for (const type of ['contextmenu', 'selectstart', 'dragstart']) document.addEventListener(type, blockNativeMenu, {capture:true, passive:false});
+  document.addEventListener('touchstart', event => {
+    for (const touch of event.changedTouches) if (!closest(touch.target, editable) && closest(touch.target, protectedSurface)) protectedTouches.add(touch.identifier);
+  }, {capture:true, passive:false});
+  document.addEventListener('touchmove', event => {
+    if (event.touches.length > 1 && protectedTouches.size && event.cancelable) event.preventDefault();
+  }, {capture:true, passive:false});
+  for (const type of ['touchend','touchcancel']) document.addEventListener(type, event => {
+    for (const touch of event.changedTouches) protectedTouches.delete(touch.identifier);
+  }, {capture:true, passive:true});
+  for (const type of ['gesturestart','gesturechange','gestureend']) document.addEventListener(type, event => {
+    if (coarse.matches && !closest(event.target,editable) && (protectedTouches.size || closest(event.target,protectedSurface)) && event.cancelable) event.preventDefault();
+  }, {capture:true, passive:false});
+  window.addEventListener('blur', () => protectedTouches.clear());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) protectedTouches.clear(); });
+})();
+</script>
+</body></html>
