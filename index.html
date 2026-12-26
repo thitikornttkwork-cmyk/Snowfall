@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="th">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#07182d"><title>Snowfall — English Arcade</title><link rel="stylesheet" href="style.css?v=5">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#33204e"><title>Snowfall — English Arcade</title><link rel="stylesheet" href="style.css?v=5">
 <!-- mobile-input-guard:v1 -->
 <style id="mobile-input-guard">
 @media (any-pointer: coarse) {
@@ -16,7 +16,7 @@
 </head>
 <body class="has-bg">
 <div class="landscape" aria-hidden="true"><div class="aurora"></div><div class="moon"></div><div class="mountains far"></div><div class="mountains near"></div><div class="snowbank"></div></div><canvas id="snow" aria-hidden="true"></canvas>
-<header><a class="brand" href="#" id="homeLink"><span class="flake">❄</span><span>snowfall<small>ENGLISH ARCADE</small></span></a><nav><button class="navbtn active" data-view="menu">เล่นเกม</button><button class="navbtn" data-view="study">คลังศัพท์</button><button class="navbtn" data-view="learn">ทบทวน</button><button class="navbtn" data-view="stats">สถิติ</button><button class="iconbtn" id="soundToggle" aria-label="เปิดปิดเสียง" title="เปิดปิดเสียงทั้งหมด">🔊</button><button class="iconbtn" id="audioSettings" aria-label="ตั้งค่าเสียง" title="ตั้งค่าเสียง" aria-expanded="false">⚙</button></nav></header>
+<header><a class="brand" href="#" id="homeLink"><span class="flake lw-emblem" aria-hidden="true">✦</span><span>snowfall<small>ENGLISH ARCADE</small></span></a><nav><button class="navbtn active" data-view="menu">เล่นเกม</button><button class="navbtn" data-view="study">คลังศัพท์</button><button class="navbtn" data-view="learn">ทบทวน</button><button class="navbtn" data-view="stats">สถิติ</button><button class="iconbtn" id="soundToggle" aria-label="เปิดปิดเสียง" title="เปิดปิดเสียงทั้งหมด">🔊</button><button class="iconbtn" id="audioSettings" aria-label="ตั้งค่าเสียง" title="ตั้งค่าเสียง" aria-expanded="false">⚙</button></nav><a class="lw-academy" href="https://thai-language-world.vercel.app/academy/?lang=en" target="_blank" rel="noopener" aria-label="Open language lessons in a new tab">▤ Academy</a></header>
 <aside class="audio-panel glass hidden" id="audioPanel" aria-label="ตั้งค่าเสียง">
 <div class="audio-heading"><strong>ตั้งค่าเสียง</strong><button class="iconbtn" id="audioClose" aria-label="ปิดตั้งค่า">×</button></div>
 <div class="audio-setting"><label><input type="checkbox" id="audio-music"> เพลงบรรยากาศ</label><div><input aria-label="ระดับเพลง" type="range" id="vol-music" min="0" max="100"><span id="val-music"></span></div></div>
@@ -77,4 +77,56 @@
 })();
 </script>
 <style id="game-zoom-lock">@media(any-pointer:coarse){html,body,#game,main,canvas,button,a{touch-action:manipulation!important}canvas,#world,#pad,#pad *,#joystick,#joystick *,#mobileControls,#mobileControls *,#arena,#fallZone{touch-action:none!important}input:not([type=range]),textarea,select{font-size:16px!important}} </style><script id="game-doubletap-lock">(()=>{const coarse=matchMedia('(any-pointer:coarse)');const edit=t=>t instanceof Element&&t.closest('input,textarea,select,[contenteditable]');for(const e of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(e,v=>{if(coarse.matches&&!edit(v.target)&&v.cancelable)v.preventDefault()},{capture:true,passive:false});let last=0;document.addEventListener('touchend',e=>{if(!coarse.matches||edit(e.target)||e.changedTouches.length!==1)return;const now=Date.now(),target=e.target;const control=target instanceof Element&&target.closest('button,a,[role=button],label,select,input,textarea');if(now-last<300&&!control&&e.cancelable)e.preventDefault();last=now},{capture:true,passive:false})})();</script><style id="town-map-style">#atlasButton{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 72px);z-index:21;background:#254b49ed;color:white;border:1px solid #fff6;border-radius:12px;padding:9px 14px;box-shadow:0 3px 15px #152d3350;font:600 14px system-ui;cursor:pointer}#atlasDialog{background:#183c39;color:#fff8e9;border:1px solid #ffffff38;border-radius:19px;width:min(94vw,530px);max-height:87dvh;padding:18px;overflow:auto;box-shadow:0 18px 80px #0008}#atlasDialog::backdrop{background:#101e25bb;backdrop-filter:blur(4px)}#atlasDialog canvas{width:100%;height:auto;border-radius:12px;display:block;background:#a3bfaa}#atlasDialog header{position:static;display:flex;justify-content:space-between;align-items:center;background:none;padding:0;pointer-events:auto;margin:0 0 12px}#atlasDialog button{background:#355e55;color:white;border:1px solid #fff3;padding:8px 10px;border-radius:10px;cursor:pointer}#atlasDialog p{font-size:12px;color:#cbded5;margin:10px 0 0}#atlasDialog .atlas-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}#atlasDialog .atlas-grid button{text-align:left;min-height:60px}#atlasButton[hidden]{display:none}@media(max-width:620px){#atlasButton{top:calc(max(8px,env(safe-area-inset-top)) + 98px);padding:7px 10px;font-size:12px}}</style><script id="town-map-script">(()=>{const b=document.createElement('button');b.id='atlasButton';b.textContent='⌖ Game Map';const d=document.createElement('dialog');d.id='atlasDialog';d.innerHTML='<header><strong>Snowfall · Game Map</strong><button aria-label="Close map">✕</button></header><div class="atlas-grid"></div><p>Choose an area of the arcade.</p>';document.body.append(b,d);b.onclick=()=>{const grid=d.querySelector('.atlas-grid');grid.replaceChildren();for(const [id,name] of [['menu','❄ Arcade · Play'],['study','📚 Vocabulary'],['learn','🧠 Daily review'],['stats','🏆 Statistics']]){const z=document.createElement('button');z.textContent=name;z.onclick=()=>{d.close();let target=document.querySelector('[data-view="'+id+'"]');if(target)target.click();else if(typeof showView==='function')showView(id);else document.getElementById(id)?.scrollIntoView()};grid.append(z)};d.showModal()};d.querySelector('header button').onclick=()=>d.close()})();</script>
-<script src="mini-games.js?v=1"></script></body></html>
+<script src="mini-games.js?v=1"></script><style id="lw-violet-final">
+:root{--lw-royal:#2c203f;--lw-violet:#503968;--lw-panel:#342645;--lw-edge:#b8a5d6;--lw-silver:#eee7fa;--lw-muted:#d8cde8}
+body>header{background:linear-gradient(115deg,#2b203fee,#4c3467ed)!important;color:var(--lw-silver)!important;border:1px solid #cbb7eb44;box-shadow:0 3px 18px #1b102b39;isolation:isolate}
+body>header .brand{min-width:0!important;color:var(--lw-silver)!important}
+body>header .brand b,body>header .brand strong,body>header .brand h1{color:var(--lw-silver)!important;text-shadow:none!important}
+body>header .brand small,body>header #region{color:var(--lw-muted)!important}
+.lw-emblem{display:inline-grid!important;place-items:center;flex:0 0 auto!important;width:34px!important;height:34px!important;border-radius:50%!important;border:1px solid #c7b7e0!important;color:#eee7fa!important;background:radial-gradient(circle at 35% 30%,#745490,#382a51)!important;font-size:24px!important;line-height:1!important;text-shadow:0 0 12px #d8c5ff75;box-shadow:0 0 12px #b99ee244;transform:none!important;margin:0!important}
+body>header .lw-academy{display:inline-flex!important;position:relative!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:42px!important;padding:8px 12px!important;gap:6px!important;white-space:nowrap!important;border:1px solid #e5d8ff!important;border-radius:11px!important;background:#e5daf4!important;color:#342448!important;font:700 13px system-ui!important;text-decoration:none!important;pointer-events:auto!important;touch-action:manipulation!important;box-shadow:0 2px 8px #120c2a33}
+body>header .lw-academy:hover{background:#fff!important}
+body>header button,body>header .tools>a,body>header nav>a:not(.lw-academy),body>header select,.hud-menu-panel>button,.hud-menu-panel>a,.hud-menu-panel>select,.dock>button{background:#503969ed!important;color:#f6f0ff!important;border:1px solid #c5b2e477!important;text-shadow:none!important;font-weight:650!important;touch-action:manipulation!important;box-shadow:0 3px 8px #1c112940!important}
+body>header button:hover,.hud-menu-panel>button:hover,.dock button:hover{background:#765693!important}
+body>header button[aria-pressed=true],body>header button.active,.dock button.active{background:#e4d9f5!important;color:#332044!important;border-color:#f4e8ff!important}
+#hudMenuToggle{background:#503969!important;color:#fff!important;border-color:#bfaadd!important;min-height:42px!important;pointer-events:auto!important;flex:none}
+.hud-menu-panel{scrollbar-color:#a58ac7 #382b4c}
+#atlasButton,#lwEntry{background:#503969!important;color:#fff!important;border-color:#c8b4e6!important}
+#atlasDialog{background:#30243f!important;color:#f2ebff!important;border-color:#a58cbd!important}
+#atlasDialog button{background:#543d70!important;color:#fff!important;border-color:#bfacd9!important}
+#atlasDialog p{color:#d9cce9!important}
+#quest,#online,#onlineBadge,#location,#area,.pill,.game .quest,.game .chapter{background:#342743ed!important;color:#f4eeff!important;border:1px solid #d9c8ef60!important;text-shadow:none!important;overflow-wrap:anywhere}
+#quest strong,#quest small,#area strong,#area small,#area .eyebrow,.game .quest strong,.game .quest small,.game .chapter{color:#f0e7fc!important;text-shadow:none!important}
+#onlineState i{background:#d6bcff!important;box-shadow:0 0 8px #c1a3f1!important}
+#lwSkills,#frSkills,.actionbar.follow-player-skills,#skills.follow-skills{background:#332546ed!important;border:1px solid #bfaada80!important}
+#lwSkills button,#frSkills button,.actionbar button,#skills button,#skills.follow-skills button,.controls .action-grid button,.touch-right button,#actions .actionrow button,.map-controls .touch button,.map-controls #emoteButton{background:#503969eb!important;color:#f8f1ff!important;border:1px solid #c5b2e488!important;box-shadow:0 2px 8px #21152e38!important}
+.controls .talk,#actions .talk,.map-controls #talk,.touch-right #touchInteract{background:#e5d8f3!important;color:#332344!important;border:1px solid #fff!important;text-shadow:none!important}
+#pad,#stick,#joystick{background:#4a385c86!important;border-color:#ddccf599!important}
+#pad .stick,#stick i,#knob{background:#e5d8f3cb!important;border-color:#f6edff!important}
+#notice,#hint,#toast,#near{background:#342645e8!important;color:#f4edff!important;text-shadow:none!important}
+#emoteMenu,.emote-menu{background:#352647f5!important;color:#f4edff!important;border-color:#cfbce6!important}
+#emoteMenu button,.emote-menu button{background:#503969!important;color:#fff!important;border-color:#c0aadd!important}
+body>header :is(button,a,select):focus-visible,.hud-menu-panel :is(button,a,select):focus-visible{outline:2px solid #e9d6ff!important;outline-offset:2px}
+@media(max-width:1279px),(max-height:600px){
+ body>header{gap:6px!important;flex-wrap:nowrap!important;align-items:center!important}
+ body>header .brand{flex:1 1 auto!important;overflow:hidden!important;min-width:0!important}
+ body>header .brand>div:last-child{min-width:0!important;overflow:hidden!important}
+ body>header .brand b,body>header .brand strong,body>header .brand h1{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+ body>header .lw-academy{padding:7px 9px!important;min-height:42px!important;font-size:12px!important}
+ body>header .lw-emblem{width:29px!important;height:29px!important;font-size:21px!important}
+ .hud-menu-panel,.dock.hud-menu-panel,.top .settings.hud-menu-panel{background:#342645fa!important;border:1px solid #bfaadd!important;overscroll-behavior:contain!important;z-index:40!important;max-height:calc(100dvh - var(--hud-t,6px) - var(--hud-b,8px) - 58px)!important;touch-action:pan-y!important}
+ .hud-menu-panel>button,.hud-menu-panel>a,.hud-menu-panel>select{font-size:13px!important;min-height:44px!important}
+ .hud-menu-open .hud-play{visibility:hidden!important;pointer-events:none!important}
+}
+@media(max-width:360px){body>header .lw-academy{font-size:11px!important;padding:6px 7px!important}body>header .lw-emblem{width:26px!important;height:26px!important;font-size:18px!important}#hudMenuToggle{padding:6px 8px!important;font-size:12px!important}}
+
+body>header{max-width:1300px;margin:0 auto 12px!important;padding:12px clamp(9px,3vw,32px)!important;border-radius:0 0 16px 16px;gap:8px!important;flex-wrap:wrap!important;justify-content:space-between!important}
+body>header .brand{flex:0 1 auto!important;display:flex!important;align-items:center;gap:8px;margin:0!important}
+body>header nav{flex:1 1 auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-end;gap:5px!important}
+body>header nav button{min-height:40px!important;padding:7px 11px!important}
+body>header .lw-academy{order:2}
+body>header nav #atlasButton{position:static!important;inset:auto!important;transform:none!important;min-height:40px!important;white-space:nowrap;font-size:12px!important;padding:7px 10px!important}
+@media(max-width:850px),(max-height:540px){body>header{flex-wrap:wrap!important;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))!important}body>header .brand{flex:1!important}body>header .lw-academy{order:1}body>header nav{order:3;flex:1 0 100%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;width:100%;min-width:0}body>header nav button{min-height:40px!important;padding:6px 3px!important;font-size:12px!important;white-space:normal!important;overflow-wrap:anywhere}body>header nav #atlasButton{white-space:normal!important;padding:5px 3px!important}}
+@media(max-width:350px){body>header nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+@media(max-width:1279px),(max-height:600px){body>header{flex-wrap:wrap!important}}</style><script id="lw-snow-nav">(()=>{const map=document.getElementById('atlasButton'),nav=document.querySelector('body>header nav');if(map&&nav){map.textContent='⌖ Map';nav.append(map)}})();</script></body></html>
